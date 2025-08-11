@@ -1,0 +1,12 @@
+<h1><%= @project.name%></h1>
+
+<%= button_to "Delete Project", project_path(@project), method: :delete %>
+
+<ul>
+  <% @project.todos.sort_by{ |todo| todo.priority}.each do |todo| %>
+    <li>
+      <%= link_to todo.name, todo_path(todo) %>
+      <% if todo.completed %>✅<% end %>
+    </li>
+  <% end %>
+</ul>
